@@ -1,0 +1,275 @@
+/* The Blocky Crafting Recipe-Book - Estilo voxel (sin Bootstrap) */
+:root {
+  --voxel-earth: #8b6914;
+  --voxel-earth-dark: #6b5010;
+  --voxel-stone: #7a7a7a;
+  --voxel-stone-dark: #5a5a5a;
+  --voxel-wood: #8b5a2b;
+  --voxel-wood-dark: #5d3a1a;
+  --voxel-inventory-bg: #4a4a4a;
+  --voxel-inventory-border-light: #6a6a6a;
+  --voxel-inventory-border-dark: #2a2a2a;
+  --voxel-slot-size: 48px;
+  --voxel-block-border: 3px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Courier New", monospace;
+  background: var(--voxel-inventory-border-dark);
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+
+.voxel-bg {
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.voxel-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.voxel-title {
+  font-size: 1.5rem;
+  color: var(--voxel-wood);
+  text-shadow: 2px 2px 0 var(--voxel-wood-dark);
+  margin: 0;
+}
+
+/* Botón tipo bloque 3D */
+.block-btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #eee;
+  background: linear-gradient(180deg, var(--voxel-stone) 0%, var(--voxel-stone-dark) 100%);
+  border: none;
+  border-top: var(--voxel-block-border) solid var(--voxel-inventory-border-light);
+  border-left: var(--voxel-block-border) solid var(--voxel-inventory-border-light);
+  border-right: var(--voxel-block-border) solid var(--voxel-inventory-border-dark);
+  border-bottom: var(--voxel-block-border) solid var(--voxel-inventory-border-dark);
+  cursor: pointer;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+}
+
+.block-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.block-btn:active:not(:disabled) {
+  border-top-color: var(--voxel-inventory-border-dark);
+  border-left-color: var(--voxel-inventory-border-dark);
+  border-right-color: var(--voxel-inventory-border-light);
+  border-bottom-color: var(--voxel-inventory-border-light);
+}
+
+.block-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Inventario: panel gris bordes pixelados */
+.inventory-panel {
+  background: var(--voxel-inventory-bg);
+  border: var(--voxel-block-border) solid var(--voxel-inventory-border-dark);
+  border-top-color: var(--voxel-inventory-border-light);
+  border-left-color: var(--voxel-inventory-border-light);
+  padding: 0.75rem;
+  max-width: 320px;
+}
+
+.inventory-panel h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  color: #bbb;
+}
+
+.inventory-slots {
+  display: grid;
+  grid-template-columns: repeat(4, var(--voxel-slot-size));
+  gap: 8px 4px;
+}
+
+.inventory-slot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.inventory-slot-name {
+  font-size: 0.6rem;
+  color: #aaa;
+  text-align: center;
+  max-width: var(--voxel-slot-size);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inventory-slot {
+  width: var(--voxel-slot-size);
+  height: var(--voxel-slot-size);
+  background: #3d3d3d;
+  border: 2px solid var(--voxel-inventory-border-dark);
+  border-top-color: var(--voxel-inventory-border-light);
+  border-left-color: var(--voxel-inventory-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  font-size: 0.7rem;
+  color: #ccc;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: element;
+}
+
+.inventory-slot:hover {
+  filter: brightness(1.2);
+}
+
+.inventory-slot:active {
+  cursor: grabbing;
+}
+
+/* Cuadrícula de crafteo 3x3 */
+.crafting-grid {
+  display: grid;
+  grid-template-columns: repeat(3, var(--voxel-slot-size));
+  grid-template-rows: repeat(3, var(--voxel-slot-size));
+  gap: 4px;
+  width: fit-content;
+  padding: 0.75rem;
+  background: var(--voxel-inventory-bg);
+  border: var(--voxel-block-border) solid var(--voxel-inventory-border-dark);
+  border-top-color: var(--voxel-inventory-border-light);
+  border-left-color: var(--voxel-inventory-border-light);
+  margin-bottom: 1rem;
+}
+
+.craft-slot {
+  width: var(--voxel-slot-size);
+  height: var(--voxel-slot-size);
+  background: #3d3d3d;
+  border: 2px solid var(--voxel-inventory-border-dark);
+  border-top-color: var(--voxel-inventory-border-light);
+  border-left-color: var(--voxel-inventory-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.7rem;
+  color: #ccc;
+}
+
+.craft-slot.dragover {
+  background: var(--voxel-earth-dark);
+}
+
+/* Icono de ítem (sprite voxel) */
+.item-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.item-icon--slot {
+  width: 100%;
+  height: 100%;
+}
+
+.item-icon__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.item-icon__qty {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+  line-height: 1;
+}
+
+/* Animación vibración de bloque al craftear con éxito */
+.craft-result-shake {
+  animation: block-shake 0.4s ease-in-out;
+}
+
+@keyframes block-shake {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-5px, -3px); }
+  30% { transform: translate(5px, 3px); }
+  45% { transform: translate(-4px, 3px); }
+  60% { transform: translate(4px, -3px); }
+  75% { transform: translate(-2px, 2px); }
+}
+
+.craft-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.craft-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.craft-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.craft-success-box {
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: rgba(60, 90, 60, 0.9);
+  border: 2px solid #5a8a5a;
+  border-radius: 2px;
+  text-align: center;
+}
+
+.craft-success-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #9ee09e;
+}
+
+.craft-success {
+  color: #b8e0b8;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.craft-error {
+  color: #e08080;
+  margin: 0.5rem 0 0 0;
+  font-size: 0.9rem;
+}
